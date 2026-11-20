@@ -1,7 +1,19 @@
+<script lang="ts">
+    import TodoItem from "../TodoItem.svelte";
+
+    let {data} = $props();
+    let items = $derived(data.todos)
+
+</script>
+
 <h1 class="title">Completed Items</h1>
 
 <ul>
     {#each items as item}
-        <!-- Todo item component -->
+        {#if !item.isComplete}
+            <li>
+                <TodoItem item={item}></TodoItem>
+            </li>
+        {/if}
     {/each}
 </ul>

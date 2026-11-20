@@ -1,5 +1,9 @@
 <script>
     import BackButton from "../../BackButton.svelte";
+
+    let {data} = $props();
+    let item = $derived(data);
+    console.log(item)
 </script>
 
 <section class="section">
@@ -11,7 +15,7 @@
 <section class="section">
     <form method="post">
         <div class="field">
-            <textarea class="textarea" name="content" value={"content"}></textarea>
+            <textarea class="textarea" name="content" value={item.content}></textarea>
         </div>
         <div class="field">
             <button class="button" type="submit">Save</button>

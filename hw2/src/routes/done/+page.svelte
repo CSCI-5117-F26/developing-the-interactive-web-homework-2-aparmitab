@@ -1,5 +1,6 @@
 <script lang="ts">
     import TodoItem from "../TodoItem.svelte";
+    import BackButton from "../BackButton.svelte";
 
     let {data} = $props();
     let items = $derived(data.todos)
@@ -17,3 +18,5 @@
         {/if}
     {/each}
 </ul>
+
+<BackButton></BackButton>

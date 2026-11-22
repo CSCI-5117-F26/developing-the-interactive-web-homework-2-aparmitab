@@ -17,7 +17,6 @@ export async function load({params}) {
     const todos_collection = db.collection("todos");
 
     const todos = await todos_collection.findOne({ user_id: user });
-    console.log(todos);
     return EJSON.serialize(todos)
 }
 

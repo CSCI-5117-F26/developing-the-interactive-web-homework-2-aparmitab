@@ -1,9 +1,14 @@
 import { error } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 
 import {db, EJSON} from '#lib/mongo.server.ts'
 
 
-export async function load({params}) {
+export async function load({params, locals}) {
+
+    if (!locals.session){
+        redirect(307, '/');
+    }
 
     //TODO: check who is logged in
     const user = 1;

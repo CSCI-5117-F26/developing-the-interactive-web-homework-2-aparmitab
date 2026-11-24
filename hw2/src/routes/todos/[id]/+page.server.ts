@@ -1,16 +1,15 @@
 import { error } from '@sveltejs/kit';
-// import { MONGO_MONGODB_URI } from '$app/env/private';
-// import { BSON, MongoClient } from 'mongodb';
-// import { attachDatabasePool } from '@vercel/functions';
-// const EJSON = BSON.EJSON;
+import { redirect } from '@sveltejs/kit';
 import {db, EJSON} from '#lib/mongo.server.ts'
 
-// const client = new MongoClient(MONGO_MONGODB_URI);
-// attachDatabasePool(client);
 
-export async function load({params}) {
-    // const database = client.db('hw2');
 
+export async function load({params, locals}) {
+
+    if (!locals.session){
+        redirect(307, '/');
+    }
+    
     //TODO: check who is logged in
     const user = 1;
 

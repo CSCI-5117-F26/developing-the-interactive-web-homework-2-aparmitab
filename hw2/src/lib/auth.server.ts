@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import {db, mongo_client } from "./mongo.server"
-// import { mongodbAdapter } from "@better-auth/mongo-adapter";
-import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { mongodbAdapter } from "@better-auth/mongo-adapter";
+// import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 import { getRequestEvent } from "$app/server";
 

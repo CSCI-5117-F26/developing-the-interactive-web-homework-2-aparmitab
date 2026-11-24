@@ -1,9 +1,16 @@
 <script lang="ts">
     import { authClient } from "../lib/auth.client";
+    import { goto } from "$app/navigation";
+	import { resolve } from "$app/paths";
+    const session = authClient.useSession();
 
     let email = $state("");
     let password = $state("");
     let remember_me = $state(false);
+
+    if ($session.data) {
+        goto(resolve("/todos"))
+    }
 </script>
 
 <h1 class="title is-1 has-text-centered m-5" >MyTodos</h1>
@@ -28,7 +35,7 @@
         
 
         <button class="button m-2" onclick={async () => {
-            await authClient.signIn.email({email, password, callbackURL: "/todos"})
+            await authClient.signIn.email({email, password, rememberMe: remember_me, callbackURL: "/todos"})
         }}>Login</button>
 
         <p><a href="/register">Don't have an account? Create one here</a></p>

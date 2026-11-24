@@ -1,16 +1,18 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
     import { authClient } from "../../lib/auth.client";
+    import { resolve } from "$app/paths";
+
     const session = authClient.useSession();
 
     let name = $state("");
     let email = $state("");
     let password = $state("");
+    let remember_me = $state(false);
 
     if ($session.data) {
-        goto("/todos");
+        goto(resolve("/todos"))
     }
-
 </script>
 
 
@@ -33,9 +35,14 @@
             <input class="input" type="password" bind:value={password} placeholder="password">
         </div>
 
+        <div class="m-1">
+            <input type="checkbox" bind:checked={remember_me}>
+            <span>Remember Me</span>
+        </div>
+
 
         <button class="button m-1" onclick={async () => {
-            await authClient.signUp.email({name, email, password, callbackURL: "/todos"})
+            await authClient.signUp.email({name, email, password, rememberMe: remember_me, callbackURL: "/todos"})
         }}>Sign up</button>
         
     </div>

@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import { redirect } from '@sveltejs/kit';
 import {db, EJSON} from '#lib/mongo.server.ts'
 
-
+const todos_collection = db.collection("todos");
 
 export async function load({params, locals}) {
 
@@ -10,10 +10,7 @@ export async function load({params, locals}) {
         redirect(307, '/');
     }
     
-    //TODO: check who is logged in
-    const user = 1;
-
-    const todos_collection = db.collection("todos");
+    const user = locals.user.id;
 
     const todos = await todos_collection.findOne({ user_id: user });
     if (!todos) {
@@ -32,8 +29,17 @@ export async function load({params, locals}) {
 }
 
 export const actions = {
-    default: async ({cookies, request}) => {
+    default: async ({cookies, request, locals, params}) => {
+
+        const user = locals.user.id;
         const data = await request.formData();
         console.log(data.get("content"))
+        const item = data.get("content")
+
+        await todos_collection.updateOne({user_id: user}, 
+            {$set: 
+                {"todos.$[ele].content": item}
+            },
+            { arrayFilters: [{"ele.id": params.id}]}) 
     }
 }

@@ -3,7 +3,37 @@
 
     let {data} = $props();
     let item = $derived(data);
-    console.log(item)
+    // console.log(item)
+
+    let buttonText = $state("")
+
+    if (item.isComplete){
+        buttonText = "Mark as Incomplete"
+    }
+    else {
+        buttonText = "Mark as Complete"
+    }
+
+    async function toggleComplete() {
+        console.log("toggle")
+        const result = await fetch(`/todos`, {
+            method: "PATCH",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({isComplete: item.isComplete, id: item.id})
+        })
+        if (result.ok){
+            const {new_status} = await result.json();
+
+            if (new_status){
+                buttonText = "Mark as Incomplete"
+            }
+            else {
+                buttonText = "Mark as Complete"
+            }
+        } else {
+            console.log("notokay", result)
+        }
+    }
 </script>
 
 <section class="section">
@@ -19,7 +49,7 @@
         </div>
         <div class="field">
             <button class="button" type="submit">Save</button>
-            <button class="button">Mark as completed</button>
+            <button onclick={toggleComplete} class="button">{buttonText}</button>
         </div>
     </form>
 </section>

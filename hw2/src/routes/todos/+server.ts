@@ -26,6 +26,8 @@ export const PATCH: RequestHandler = async ({request, params, locals}) => {
             { arrayFilters: [{"ele.id": id}]}) 
 
     console.log("RESPONSE", result)
+
+    let new_status = !isComplete
         
-    return Response.json({status: 200});
+    return Response.json({new_status},{status: 200});
 };

@@ -11,9 +11,9 @@
 
 <ul>
     {#each items as item}
-        {#if !item.isComplete}
+        {#if item.isComplete}
             <li>
-                <TodoItem item={item}></TodoItem>
+                <TodoItem bind:items={items} item={item}></TodoItem>
             </li>
         {/if}
     {/each}

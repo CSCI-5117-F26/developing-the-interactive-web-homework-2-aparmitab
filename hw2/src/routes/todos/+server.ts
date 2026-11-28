@@ -15,3 +15,17 @@ import {db, EJSON} from '#lib/mongo.server.ts'
 //     // const result = {}
 //     return new Response(EJSON.serialize(result));
 // };
+
+export const PATCH: RequestHandler = async ({request, params, locals}) => {
+    const user = locals.user.id;
+    const { isComplete, id } = await request.json();
+    const result = await db.collection("todos").updateOne({user_id: user}, 
+            {$set: 
+                {"todos.$[ele].isComplete": !isComplete}
+            },
+            { arrayFilters: [{"ele.id": id}]}) 
+
+    console.log("RESPONSE", result)
+        
+    return Response.json({status: 200});
+};

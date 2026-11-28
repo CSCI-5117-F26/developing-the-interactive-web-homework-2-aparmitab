@@ -11,13 +11,29 @@ export async function load({params, locals}) {
     }
 
     //TODO: check who is logged in
-    const user = 1;
+    const user = locals.user.id;
 
     const todos_collection = db.collection("todos");
 
-    const todos = await todos_collection.findOne({ user_id: user });
-    console.log(todos);
-    return EJSON.serialize(todos)
+    try {
+            const todos = await todos_collection.findOne({ user_id: user });
+            if (todos){
+                console.log("ONE")
+                console.log(todos)
+                return EJSON.serialize(todos)
+            }
+            else {
+                console.log("TWO")
+                const result = await todos_collection.insertOne({user_id: user, todos: []})
+                const todos = await todos_collection.findOne({ user_id: user });
+                return EJSON.serialize(todos)
+                
+            }
+        }
+        catch {
+            console.log("db error")
+            error(404, "Not Found")
+        }
 }
 
 export const actions = {

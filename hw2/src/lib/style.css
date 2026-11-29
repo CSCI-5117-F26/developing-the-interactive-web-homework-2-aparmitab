@@ -1,0 +1,30 @@
+:root {
+  --bulma-primary-h: 7deg; /*darker pink*/
+  --bulma-primary-s: 68%;
+  --bulma-primary-l: 87%;
+  --bulma-link-h: 3deg; /*lighter pink*/
+  --bulma-link-s: 77%;
+  --bulma-link-l: 81%;
+  --bulma-info-h: 203deg; /*dark grey*/
+  --bulma-info-s: 7%;
+  --bulma-info-l: 24%;
+  --bulma-success-h: 168deg; /*green*/
+  --bulma-success-s: 47%;
+  --bulma-success-l: 50%;
+  --bulma-body-background-color: #F7EDF0;
+}
+
+.input {
+  --bulma-input-h: 349;
+  --bulma-input-s: 75%;
+  --bulma-input-focus-h: 332deg;
+}
+
+
+.main-font {
+  font-family: "Winky Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.2rem;
+}

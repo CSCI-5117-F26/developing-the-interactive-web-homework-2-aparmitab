@@ -27,7 +27,7 @@
 
 <div class="columns m-5 is-multiline">
     <div class="column"><h1 class="title">To Do</h1></div>
-    <div class="column is-narrow"><a href="/done" class="button">See completed items</a></div>
+    <div class="column is-narrow"><a href="/done" class="button is-link">See completed items</a></div>
     <div class="column is-full">
         {#if items.length <= 0 }
             <p>No to do items yet!</p>
@@ -46,7 +46,7 @@
         <form method="post">
             <div class="field is-grouped">
                 <input class="input" name="content" type="text" placeholder="Enter a todo here" required>
-                <button class="button" type="submit">Create</button>
+                <button class="button is-link" type="submit">Create</button>
             </div>
         </form>
         <!-- <div class="field is-grouped">

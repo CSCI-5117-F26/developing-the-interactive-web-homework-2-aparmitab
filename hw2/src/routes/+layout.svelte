@@ -11,15 +11,24 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Winky+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 	<link
 		rel="stylesheet"
 		href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
 		>
 </svelte:head>
 
+<style>
+	@import '../lib/style.css';
+</style>
+
 {#if $session.data}
-<nav class="column is-offset-11">
-	<button class="button" onclick={async () =>{
+<nav class="has-text-info main-font">
+	<span class="title is-2 m-3">MyTodos</span>
+
+	<button class="button is-pulled-right m-3 is-success" onclick={async () =>{
 		await authClient.signOut({
 		fetchOptions: {
 			onSuccess: () => {
@@ -32,6 +41,6 @@
 </nav>
 {/if}
 
-<div class="container">
+<div class="container has-text-info main-font">
 	{@render children()}
 </div>

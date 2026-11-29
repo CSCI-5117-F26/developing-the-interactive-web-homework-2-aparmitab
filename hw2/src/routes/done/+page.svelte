@@ -9,14 +9,18 @@
 
 <h1 class="title">Completed Items</h1>
 
-<ul>
-    {#each items as item}
-        {#if item.isComplete}
-            <li>
-                <TodoItem bind:items={items} item={item}></TodoItem>
-            </li>
-        {/if}
-    {/each}
-</ul>
+<section class="section">
+    <ul>
+        {#each items as item}
+            {#if item.isComplete}
+                <li>
+                    <TodoItem bind:items={items} item={item}></TodoItem>
+                </li>
+            {/if}
+        {/each}
+    </ul>
+</section>
 
-<BackButton></BackButton>
+<section class="section">
+    <BackButton></BackButton>
+</section>

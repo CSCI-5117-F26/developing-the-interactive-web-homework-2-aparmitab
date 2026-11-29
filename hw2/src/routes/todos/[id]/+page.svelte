@@ -48,8 +48,8 @@
             <textarea class="textarea" name="content" value={item.content}></textarea>
         </div>
         <div class="field">
-            <button class="button" type="submit">Save</button>
-            <button onclick={toggleComplete} class="button">{buttonText}</button>
+            <button class="button is-primary" type="submit">Save</button>
+            <button onclick={toggleComplete} class="button is-primary">{buttonText}</button>
         </div>
     </form>
 </section>

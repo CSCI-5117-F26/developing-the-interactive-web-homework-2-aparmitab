@@ -4,6 +4,7 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 // import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 import { getRequestEvent } from "$app/server";
+import { BETTER_AUTH_URL } from '$app/env/public';
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {

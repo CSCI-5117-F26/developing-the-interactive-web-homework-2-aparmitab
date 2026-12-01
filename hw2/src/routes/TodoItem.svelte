@@ -15,8 +15,8 @@
 
     let content = $derived(item.content)
 
-    if (item.content.length > 120){
-        content = item.content.substring(0, 120) + "..."
+    if (item.content.length > 60){
+        content = item.content.substring(0, 70) + "..."
     }
 
     async function toggleComplete() {

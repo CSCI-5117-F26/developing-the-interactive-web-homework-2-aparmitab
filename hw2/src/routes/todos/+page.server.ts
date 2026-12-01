@@ -3,6 +3,7 @@ import {db, EJSON} from '#lib/mongo.server.ts'
 import { redirect } from "@sveltejs/kit";
 
 const todos_collection = db.collection("todos");
+const category_collection = db.collection("categories")
 
 export async function load({params, locals}) {
 
@@ -11,21 +12,26 @@ export async function load({params, locals}) {
     }
 
     const user = locals.user.id;
-    // const user = 1;
+
+    let ret = {} as any
 
     try {
-        const todos = await todos_collection.findOne({ user_id: user });
-        if (todos){
-            console.log("ONE")
-            return EJSON.serialize(todos)
-        }
-        else {
-            console.log("TWO")
+        let todos = await todos_collection.findOne({ user_id: user });
+        if (!todos){
             const result = await todos_collection.insertOne({user_id: user, todos: []})
-            const todos = await todos_collection.findOne({ user_id: user });
-            return EJSON.serialize(todos)
-            
+            todos = await todos_collection.findOne({ user_id: user });
+            // return EJSON.serialize(todos)
         }
+        ret['todo_list'] = EJSON.serialize(todos)
+
+        let categories = await category_collection.findOne({user_id: user});
+        if (!categories) {
+            const result = await category_collection.insertOne({user_id: user, categories: []})
+            categories = await category_collection.findOne({user_id: user});
+        }
+        ret['category_list'] = EJSON.serialize(categories)
+
+        return ret
     }
     catch {
         console.log("db error")
@@ -45,6 +51,7 @@ export const actions = {
             {todos: {
                 "id": crypto.randomUUID(),
                 "content": item,
+                "category": "",
                 "isComplete": false}
             }}) 
     }

@@ -10,7 +10,6 @@ export async function load({params, locals}) {
         redirect(307, '/');
     }
 
-    //TODO: check who is logged in
     const user = locals.user.id;
 
     const todos_collection = db.collection("todos");

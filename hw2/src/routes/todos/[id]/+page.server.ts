@@ -13,19 +13,26 @@ export async function load({params, locals}) {
     const user = locals.user.id;
 
     const todos = await todos_collection.findOne({ user_id: user });
+    console.log("EHAT", todos)
     if (!todos) {
         error(404, "Not Found")
     }
     
-    let item = todos.todos[0]
+    // let item = todos.todos[0]
 
-    todos.todos.forEach(todo => {
-        if (todo.id == params.id) {
-            item = todo;
-        }
-    });
+    // todos.todos.forEach(todo => {
+    //     if (todo.id == params.id) {
+    //         item = todo;
+    //     }
+    // });
 
-    return EJSON.serialize(item)
+    const item = todos.todos.filter((item) => item.id === params.id)
+
+    if (item.length <= 0){
+        error(404, "Not Found")
+    }
+
+    return EJSON.serialize(item[0])
 }
 
 export const actions = {

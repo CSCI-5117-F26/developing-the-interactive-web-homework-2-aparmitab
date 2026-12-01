@@ -10,15 +10,19 @@
 <h1 class="title">Completed Items</h1>
 
 <section class="section">
-    <ul>
-        {#each items as item}
-            {#if item.isComplete}
-                <li>
-                    <TodoItem bind:items={items} item={item}></TodoItem>
-                </li>
-            {/if}
-        {/each}
-    </ul>
+    {#if items.length <= 0 }
+        <p>No completed to do items yet!</p>
+    {:else}
+        <ul>
+            {#each items as item}
+                {#if item.isComplete}
+                    <li>
+                        <TodoItem bind:items={items} item={item}></TodoItem>
+                    </li>
+                {/if}
+            {/each}
+        </ul>
+    {/if}
 </section>
 
 <section class="section">

@@ -9,9 +9,25 @@
     let email = $state("");
     let password = $state("");
     let remember_me = $state(false);
+    let error_msg = $state("")
 
     if ($session.data) {
         goto(resolve("/todos"))
+    }
+    
+    async function signUp() {
+
+        const {data, error}= await authClient.signUp.email({name, email, password, rememberMe: remember_me, callbackURL: "/todos"})
+
+        console.log("OO", data)
+        console.log("ERRER", error)
+
+        if (error) {
+            error_msg = error.message ?? "Sign up failed"
+        }
+        if (data) {
+            goto(resolve("/todos"))
+        }
     }
 </script>
 
@@ -40,10 +56,17 @@
             <span>Remember Me</span>
         </div>
 
+        {#if error_msg != ""}
+        <div class="notification is-danger">
+            {error_msg}
+        </div>  
+        {/if}
 
-        <button class="button m-1" onclick={async () => {
+
+        <!-- <button class="button m-1" onclick={async () => {
             await authClient.signUp.email({name, email, password, rememberMe: remember_me, callbackURL: "/todos"})
-        }}>Sign up</button>
-        
+        }}>Sign up</button> -->
+        <button class="button m-1" onclick={signUp}>Sign up</button>
+
     </div>
 </div>

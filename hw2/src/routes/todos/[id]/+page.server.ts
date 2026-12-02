@@ -3,6 +3,7 @@ import { redirect } from '@sveltejs/kit';
 import {db, EJSON} from '#lib/mongo.server.ts'
 
 const todos_collection = db.collection("todos");
+const category_collection = db.collection("categories")
 
 export async function load({params, locals}) {
 
@@ -11,6 +12,8 @@ export async function load({params, locals}) {
     }
     
     const user = locals.user.id;
+
+    let ret = {} as any
 
     const todos = await todos_collection.findOne({ user_id: user });
     console.log("EHAT", todos)
@@ -32,7 +35,23 @@ export async function load({params, locals}) {
         error(404, "Not Found")
     }
 
-    return EJSON.serialize(item[0])
+    ret['item'] = EJSON.serialize(item[0])
+
+    let categories = await category_collection.findOne({user_id: user});
+    if (!categories) {
+        const result = await category_collection.insertOne({user_id: user, categories: []})
+        categories = await category_collection.findOne({user_id: user});
+    }
+
+    if(!categories){
+        error(404, "Not Found")
+    }
+    
+    ret['category_list'] = EJSON.serialize(categories.categories)
+    
+            
+
+    return ret
 }
 
 export const actions = {

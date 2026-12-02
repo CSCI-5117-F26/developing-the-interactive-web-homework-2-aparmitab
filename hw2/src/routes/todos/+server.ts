@@ -34,10 +34,35 @@ export const PATCH: RequestHandler = async ({request, params, locals}) => {
         return Response.json({new_status},{status: 200});
     }
     if (category && category !== "") {
+        let id = crypto.randomUUID()
         const result = await db.collection("categories").updateOne({user_id: user},
-            {$push: {categories: category}}
+            {$push: {categories: {id: id, name: category}}}
         )
+        console.log("CATET", result)
 
+        return Response.json({id},{status: 200});
+    }
+};
+
+export const DELETE: RequestHandler = async ({request, params, locals}) => {
+    const user = locals.user.id;
+    const { id, name} = await request.json();
+
+    if(id){
+        // remove category
+        const result = await db.collection("categories").updateOne({user_id: user}, 
+                {$pull: 
+                    {categories: {id: id}}
+                }) 
+
+        // update todo items with this category
+        const result_update = await db.collection("todos").updateMany({user_id: user},
+            {$set: 
+                    {"todos.$[ele].category": ""}
+            },
+            { arrayFilters: [{"ele.category": name}]}
+        )
+            
         return Response.json({status: 200});
     }
 };

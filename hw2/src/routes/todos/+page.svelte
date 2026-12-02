@@ -26,9 +26,10 @@
             body: JSON.stringify({category: new_category})
         })
         if (result.ok){
+            const {id} = await result.json();
             console.log("ODFP", ...categories)
-            console.log("w", [...categories, new_category])
-            categories = [...categories, new_category]
+            console.log("w", [...categories, {id: id, name: new_category}])
+            categories = [...categories, {id: id, name: new_category}]
         } else {
             console.log("notokay", result)
         }
@@ -93,7 +94,19 @@
         {:else}
             <ul>
             {#each categories as category}
-                <li><a href="/todos/category/{category}">{category}</a></li>
+                <li class="columns"><a class="column is-narrow" href="/todos/category/{category.name}">{category.name}</a> 
+                    <button class="column is-narrow button is-ghost has-text-success" onclick={async () => {
+                        const result = await fetch(`/todos`, {
+                            method: "DELETE",
+                            headers: {"Content-Type": "application/json"},
+                            body: JSON.stringify({id: category.id, name: category.name})
+                        })
+                        if (result.ok){
+                            categories = categories.filter(ele => ele.id !== category.id)
+                        } else {
+                            console.log("notokay", result)
+                        }
+                    }}>Delete</button></li>
             {/each}
             </ul>
         {/if}

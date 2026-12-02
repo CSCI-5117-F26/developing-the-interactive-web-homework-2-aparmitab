@@ -1,4 +1,4 @@
-<script lang="ts">
+<!-- <script lang="ts">
     import { authClient } from '#lib/auth.client.ts'
 	import { goto } from "$app/navigation";
 	import { resolve } from '$app/paths';
@@ -18,4 +18,4 @@
 		});
 	}}>Logout</button>
 </nav>
-{/if}
+{/if} -->

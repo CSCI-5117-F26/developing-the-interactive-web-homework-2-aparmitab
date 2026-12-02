@@ -26,18 +26,20 @@
 
 {#if $session.data}
 <nav class="has-text-info main-font">
-	<span class="title is-2 m-3">MyTodos</span>
+	<span class="title is-2 m-4">MyTodos</span>
 
-	<button class="button is-pulled-right m-3 is-success" onclick={async () =>{
-		await authClient.signOut({
-		fetchOptions: {
-			onSuccess: () => {
-                console.log("successssssss")
-				goto(resolve("/"));; // redirect to login page
+	<span class="columns is-vcentered is-pulled-right m-3">
+		<span class="column">{$session.data.user.name}</span>
+		<button class="button is-success column" onclick={async () =>{
+			await authClient.signOut({
+			fetchOptions: {
+				onSuccess: () => {
+					goto(resolve("/"));; // redirect to login page
+				},
 			},
-		},
-		});
-	}}>Logout</button>
+			});
+		}}>Logout</button>
+	</span>
 </nav>
 {/if}
 

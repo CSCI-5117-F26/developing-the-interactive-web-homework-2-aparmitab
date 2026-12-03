@@ -8,6 +8,7 @@
     let items = $derived(data.todo_list.todos)
     let categories = $derived(data.category_list.categories)
     let new_category = $state();
+    let showMessage = $state(false)
 
     let active = $state("")
 
@@ -20,21 +21,26 @@
     }
 
     async function addCategory(){
+
         const result = await fetch(`/todos`, {
             method: "PATCH",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({category: new_category})
         })
         if (result.ok){
-            const {id} = await result.json();
-            console.log("ODFP", ...categories)
-            console.log("w", [...categories, {id: id, name: new_category}])
-            categories = [...categories, {id: id, name: new_category}]
+            const {id, exists} = await result.json();
+            if (exists) {
+                showMessage = true
+            }
+            else {
+                showMessage = false
+                categories = [...categories, {id: id, name: new_category}]
+                new_category = ""
+                active = ""
+            }
         } else {
             console.log("notokay", result)
         }
-
-        active = ""
     }
 
     // let new_todo = $state("");
@@ -122,6 +128,9 @@
             </header>
             <section class="modal-card-body">
                 <input class="input" type="text" placeholder="Enter the category name" bind:value={new_category}>
+                {#if showMessage}
+                    <p class="has-text-danger">This category already exists!</p>
+                {/if}
             </section>
             <footer class="modal-card-foot">
                 <div class="buttons">

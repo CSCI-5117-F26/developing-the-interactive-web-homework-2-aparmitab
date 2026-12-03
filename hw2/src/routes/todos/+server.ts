@@ -34,13 +34,22 @@ export const PATCH: RequestHandler = async ({request, params, locals}) => {
         return Response.json({new_status},{status: 200});
     }
     if (category && category !== "") {
+        const categories = await db.collection("categories").findOne({user_id: user})
+        
+        const match = categories.categories.filter((item) => item.name === category)
+
+        if (match.length > 0){
+            return Response.json({id: -1, exists: true}, {status: 200})
+        }
+        
+
         let id = crypto.randomUUID()
         const result = await db.collection("categories").updateOne({user_id: user},
             {$push: {categories: {id: id, name: category}}}
         )
         console.log("CATET", result)
 
-        return Response.json({id},{status: 200});
+        return Response.json({id, exists: false},{status: 200});
     }
 };
 

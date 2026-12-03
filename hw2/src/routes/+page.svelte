@@ -43,7 +43,7 @@
         <button class="button m-2" onclick={async () => {
             const {data, error} = await authClient.signIn.email({email, password, rememberMe: remember_me, callbackURL: "/todos"});
             if (error) {
-                error_msg = error.message ?? "Sign up failed"
+                error_msg = error.message ?? "Sign in failed"
             }
             // if (data) {
             //     goto(resolve("/todos"))

@@ -45,9 +45,6 @@
             if (error) {
                 error_msg = error.message ?? "Sign in failed"
             }
-            // if (data) {
-            //     goto(resolve("/todos"))
-            // }
         }}>Login</button>
 
         <p><a href="/register">Don't have an account? Create one here</a></p>

@@ -1,8 +1,5 @@
-
-<!-- TODO: make todo item a component, also check complete should be a component-->
-
 <script lang="ts">
-    import TodoItem from "../TodoItem.svelte";
+    import TodoItem from "#lib/components/TodoItem.svelte";
 
     let {data} = $props();
     let items = $derived(data.todo_list.todos)
@@ -39,24 +36,10 @@
                 active = ""
             }
         } else {
-            console.log("notokay", result)
+            console.log("Update failed", result)
         }
     }
 
-    // let new_todo = $state("");
-
-    // async function add_todo() {
-    //     const result = await fetch(`/todos`, {
-    //         method: "PATCH",
-    //         headers: {"Content-Type": "application/json"},
-    //         body: JSON.stringify({item: new_todo})
-    //     })
-    //     if (result.ok){
-
-    //     } else {
-    //         console.log(result)
-    //     }
-    // }
 </script>
 <div class="columns">
     <div class="column is-two-thirds">
@@ -84,10 +67,6 @@
                         <button class="button is-link" type="submit">Create</button>
                     </div>
                 </form>
-                <!-- <div class="field is-grouped">
-                    <input class="input" bind:value={new_todo} name="content" type="text" placeholder="Enter a todo here" required>
-                    <button class="button" onclick={add_todo}>Create</button>
-                </div> -->
             </div>
         </div>
     </div>
@@ -100,7 +79,7 @@
         {:else}
             <ul>
             {#each categories as category}
-                <li class="columns"><a class="column is-narrow" href="/todos/category/{category.name}">{category.name}</a> 
+                <li class="columns"><a class="column is-narrow" href="/todos/{category.name}">{category.name}</a> 
                     <button class="column is-narrow button is-ghost has-text-success" onclick={async () => {
                         const result = await fetch(`/todos`, {
                             method: "DELETE",
@@ -110,7 +89,7 @@
                         if (result.ok){
                             categories = categories.filter(ele => ele.id !== category.id)
                         } else {
-                            console.log("notokay", result)
+                            console.log("Deletion failed", result)
                         }
                     }}>Delete</button></li>
             {/each}

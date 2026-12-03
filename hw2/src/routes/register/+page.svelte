@@ -19,8 +19,6 @@
 
         const {data, error}= await authClient.signUp.email({name, email, password, rememberMe: remember_me, callbackURL: "/todos"})
 
-        console.log("OO", data)
-        console.log("ERRER", error)
 
         if (error) {
             error_msg = error.message ?? "Sign up failed"
@@ -63,9 +61,6 @@
         {/if}
 
 
-        <!-- <button class="button m-1" onclick={async () => {
-            await authClient.signUp.email({name, email, password, rememberMe: remember_me, callbackURL: "/todos"})
-        }}>Sign up</button> -->
         <button class="button m-1" onclick={signUp}>Sign up</button>
 
     </div>

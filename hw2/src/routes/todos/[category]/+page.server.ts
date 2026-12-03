@@ -17,7 +17,6 @@ export async function load({params, locals}) {
     try {
         const todos = await db.collection("todos").findOne({ user_id: user});
         if (todos){
-            console.log("terereer", todos.todos.filter((item) => item.category === params.category))
             ret['todo_item'] =  EJSON.serialize({items: todos.todos.filter((item) => item.category === params.category && item.isComplete === false)})
             ret['category'] = params.category
             return ret

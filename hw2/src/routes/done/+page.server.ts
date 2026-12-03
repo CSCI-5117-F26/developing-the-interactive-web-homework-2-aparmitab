@@ -17,12 +17,10 @@ export async function load({params, locals}) {
     try {
             const todos = await todos_collection.findOne({ user_id: user });
             if (todos){
-                console.log("ONE")
                 console.log(todos)
                 return EJSON.serialize(todos)
             }
             else {
-                console.log("TWO")
                 const result = await todos_collection.insertOne({user_id: user, todos: []})
                 const todos = await todos_collection.findOne({ user_id: user });
                 return EJSON.serialize(todos)

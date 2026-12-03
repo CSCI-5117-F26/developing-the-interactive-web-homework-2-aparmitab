@@ -20,18 +20,15 @@
     }
 
     async function toggleComplete() {
-        console.log("toggle")
         const result = await fetch(`/todos`, {
             method: "PATCH",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({isComplete: item.isComplete, id: item.id})
         })
         if (result.ok){
-            // console.log("QWEW", items)
-            // console.log("ERR", items.filter(ele => ele.id !== item.id))
             items = items.filter(ele => ele.id !== item.id)
         } else {
-            console.log("notokay", result)
+            console.log("Update failed", result)
         }
     }
 
@@ -43,7 +40,7 @@
     </div>
 
     <div class="column">
-        <a href="/todos/{item.id}" style:text-decoration = {strikethrough} >{content}</a>
+        <a href="/todo/{item.id}" style:text-decoration = {strikethrough} >{content}</a>
     </div>
 </div>
 

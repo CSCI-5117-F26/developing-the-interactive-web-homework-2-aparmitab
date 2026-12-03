@@ -1,6 +1,6 @@
 <script lang="ts">
-    import TodoItem from "../../../TodoItem.svelte";
-    import BackButton from "../../../BackButton.svelte";
+    import TodoItem from "#lib/components/TodoItem.svelte";
+    import BackButton from "#lib/components/BackButton.svelte";
 
     let {data} = $props();
     let items = $derived(data.todo_item.items)

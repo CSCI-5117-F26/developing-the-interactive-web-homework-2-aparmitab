@@ -5,5 +5,5 @@
 {#if category == ""}
     <a href="/todos" class="button is-success">Back to To Dos</a>
 {:else}
-    <a href="/todos/category/{category}" class="button is-success">Back to To Dos</a>
+    <a href="/todos/{category}" class="button is-success">Back to To Dos</a>
 {/if}

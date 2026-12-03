@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import BackButton from './BackButton.svelte';
+	import BackButton from '#lib/components/BackButton.svelte';
 </script>
 
 <section class="section">

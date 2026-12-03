@@ -1,5 +1,5 @@
 <script>
-    import BackButton from "../../BackButton.svelte";
+    import BackButton from "#lib/components/BackButton.svelte";
 
     let {data} = $props();
     let item = $derived(data.item);
@@ -33,7 +33,7 @@
                 buttonText = "Mark as Complete"
             }
         } else {
-            console.log("notokay", result)
+            console.log("Update failed", result)
         }
     }
 
@@ -46,7 +46,7 @@
         if (result.ok){
             
         } else {
-            console.log("notokay", result)
+            console.log("Update failed", result)
         }
     }
 </script>
@@ -92,10 +92,6 @@
           </select>
         </div>
     </div>
-</section>
-
-<section class="section">
-    
 </section>
 
 <section class="section">

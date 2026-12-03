@@ -16,18 +16,10 @@ export async function load({params, locals}) {
     let ret = {} as any
 
     const todos = await todos_collection.findOne({ user_id: user });
-    console.log("EHAT", todos)
     if (!todos) {
         error(404, "Not Found")
     }
     
-    // let item = todos.todos[0]
-
-    // todos.todos.forEach(todo => {
-    //     if (todo.id == params.id) {
-    //         item = todo;
-    //     }
-    // });
 
     const item = todos.todos.filter((item) => item.id === params.id)
 

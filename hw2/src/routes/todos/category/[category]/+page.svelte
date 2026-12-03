@@ -2,6 +2,7 @@
 <!-- TODO: make todo item a component, also check complete should be a component-->
 
 <script lang="ts">
+	import BackButton from "../../../BackButton.svelte";
     import TodoItem from "../../../TodoItem.svelte";
 
     let {data} = $props();
@@ -52,5 +53,8 @@
             <input class="input" bind:value={new_todo} name="content" type="text" placeholder="Enter a todo here" required>
             <button class="button" onclick={add_todo}>Create</button>
         </div> -->
+    </div>
+    <div class="column">
+        <BackButton></BackButton>
     </div>
 </div>

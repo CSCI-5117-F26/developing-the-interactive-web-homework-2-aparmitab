@@ -37,7 +37,6 @@ export const actions = {
     default: async ({params, request, locals}) => {
         const user = locals.user.id;
         const data = await request.formData();
-        console.log(data.get("content"))
         const item = data.get("content")
 
         await todos_collection.updateOne({user_id: user}, 

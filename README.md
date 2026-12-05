@@ -7,18 +7,18 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Student (to be completed individually)
 
-* First Last, x500@umn.edu
+* Aparmita Bajracharya, bajra020@umn.edu
 
 ## Link to Site
 
-<https://TODO.com/>
+[<https://5117-hw-2.vercel.app/todos>](https://5117-hw-2.vercel.app/todos)
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: [yes]
+* I completed the challenge task: [yes]
 
 
 ## Any Extra Notes?
 
-Fill in this with anything else you would like us to know about your submission.
+No extra notes

@@ -15,9 +15,9 @@
 
     let content = $derived(item.content)
 
-    if (item.content.length > 60){
-        content = item.content.substring(0, 60) + "..."
-    }
+    // if (item.content.length > 60){
+    //     content = item.content.substring(0, 60) + "..."
+    // }
 
     async function toggleComplete() {
         const result = await fetch(`/todos`, {
@@ -39,8 +39,18 @@
         <button onclick={toggleComplete} class="button is-small is-primary">{buttonText}</button>
     </div>
 
-    <div class="column">
+    <div class="column is-clipped content-div">
         <a href="/todo/{item.id}" style:text-decoration = {strikethrough} >{content}</a>
     </div>
 </div>
 
+<style>
+    a {
+        white-space: nowrap;
+    }
+
+    .content-div {
+        text-overflow: ellipsis;
+        color: #e64a41;
+    }
+</style>

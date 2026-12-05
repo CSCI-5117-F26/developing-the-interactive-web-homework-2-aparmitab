@@ -15,9 +15,6 @@
 
     let content = $derived(item.content)
 
-    // if (item.content.length > 60){
-    //     content = item.content.substring(0, 60) + "..."
-    // }
 
     async function toggleComplete() {
         const result = await fetch(`/todos`, {

@@ -38,7 +38,7 @@ export const actions = {
         const data = await request.formData();
         const item = data.get("content")
 
-        await todos_collection.updateOne({user_id: user}, 
+        let result = await todos_collection.updateOne({user_id: user}, 
         {$push: 
             {todos: {
                 "id": crypto.randomUUID(),
@@ -46,5 +46,9 @@ export const actions = {
                 "category": params.category,
                 "isComplete": false}
             }}) 
+
+        if (result.matchedCount == 0){
+            error(500, "Unable to add item")
+        }
     }
 }

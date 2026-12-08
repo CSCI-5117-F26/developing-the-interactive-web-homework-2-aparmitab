@@ -54,10 +54,14 @@ export const actions = {
         console.log(data.get("content"))
         const item = data.get("content")
 
-        await todos_collection.updateOne({user_id: user}, 
+        let result = await todos_collection.updateOne({user_id: user}, 
             {$set: 
                 {"todos.$[ele].content": item}
             },
             { arrayFilters: [{"ele.id": params.id}]}) 
+        
+        if (result.matchedCount == 0){
+            error(500, "Unable to update item")
+        }
     }
 }
